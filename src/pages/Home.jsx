@@ -37,7 +37,7 @@ export default function Home() {
               style={{
                 backgroundImage: `url('${data.heroImg}')`,
                 backgroundSize: "cover",
-                backgroundPosition: "center 70%"
+                backgroundPosition: "center 20%"
               }}>
             </div>
             <div className="float">
