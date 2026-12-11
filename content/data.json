@@ -303,7 +303,7 @@
       ],
       "nextSteps": [
         {
-          "image": "/images/about/vancouver-three-15.jpg",
+          "image": "/images/about/friends-hug.jpg",
           "title": "Plan your first Sunday",
           "text": "We'll save you a seat and walk you in.",
           "ctaLabel": "What to expect",
@@ -350,9 +350,10 @@
       "h1": "Your generosity <em>raises a generation</em>",
       "leadParagraph": "Every gift helps us reach more people in Charlottetown, Halifax, Vancouver and beyond."
     },
-    "onlineUrl": "",
+    "onlineUrl": "https://lighthousegospelministries.b1.church/donate",
     "email": "Givetolighthouse@gmail.com",
-    "inPerson": "Drop your gift in the offering at any of our gatherings. Every gift matters."
+    "inPerson": "Drop your gift in the offering at any of our gatherings. Every gift matters.",
+    "etransferEmail": "Givetolighthouse@gmail.com"
   },
   "contactEmail": "mylighthouseministries@gmail.com"
 }

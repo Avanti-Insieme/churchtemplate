@@ -367,6 +367,7 @@ export default defineConfig({
                 fields: pageHeroFields,
               },
               { type: "string", name: "onlineUrl", label: "Online Giving Link (button shows when set)" },
+              { type: "string", name: "etransferEmail", label: "e-Transfer Email (card shows when set)" },
               { type: "string", name: "email", label: "Giving Email" },
               { type: "string", name: "inPerson", label: "In Person Text", ui: { component: "textarea" } },
             ],

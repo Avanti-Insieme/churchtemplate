@@ -1,8 +1,18 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../context/SiteDataProvider'
 
 export default function Give() {
   const data = useSiteData().give
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(data.etransferEmail)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch { /* clipboard blocked: the address is still shown on the card */ }
+  }
 
   return (
     <main data-screen-label="Give">
@@ -30,6 +40,14 @@ export default function Give() {
                 <h3>Give online</h3>
                 <p>The fastest way to give, from any device.</p>
                 <a className="btn btn-sm" href={data.onlineUrl} target="_blank" rel="noreferrer" style={{ marginTop: '16px' }}>Give Online <span className="arrow">→</span></a>
+              </div>
+            }
+            {data.etransferEmail &&
+              <div className="step">
+                <div className="num">$</div>
+                <h3>Interac e-Transfer</h3>
+                <p>Send your gift to <strong>{data.etransferEmail}</strong>.</p>
+                <button type="button" className="btn btn-sm btn-ghost" onClick={copyEmail} style={{ marginTop: '16px' }}>{copied ? 'Copied ✓' : 'Copy email'}</button>
               </div>
             }
             <div className="step">
