@@ -6,54 +6,48 @@
       "h1": "A people driven by purpose — raising a <em>spirit‑filled</em> generation.",
       "leadParagraph": "Wherever you are on your journey, there's a place for you at Lighthouse. Come as you are — in person or online."
     },
-    "infoCards": [
+    "nextSteps": [
       {
-        "icon": "fa fa-cake-candles",
-        "link": "/plan-a-visit",
-        "cardBrow": "New here?",
-        "cardTitle": "Plan a Visit",
-        "cardText": "Know exactly what to expect before you walk through the doors on Sunday.",
-        "cardCtaText": "What to expect"
+        "image": "/images/about/welcome-volunteer.jpg",
+        "title": "Plan a Visit",
+        "text": "Know exactly what to expect before you walk through the doors on Sunday.",
+        "ctaLabel": "What to expect",
+        "href": "/plan-a-visit"
       },
       {
-        "icon": "fa fa-play",
-        "link": "/watch",
-        "cardBrow": "Anytime, anywhere",
-        "cardTitle": "Watch Online",
-        "cardText": "Stream Sunday live or catch up on recent messages from the current series.",
-        "cardCtaText": "Watch now"
+        "image": "/images/about/pei-stage-04.jpg",
+        "title": "Watch Online",
+        "text": "Stream Sunday live or catch up on recent messages from the current series.",
+        "ctaLabel": "Watch now",
+        "href": "/watch"
       },
       {
-        "icon": "fa fa-location-pin",
-        "link": "/locations",
-        "cardBrow": "One church, many shores",
-        "cardTitle": "Locations",
-        "cardText": "Find a campus near you across PEI and BC — with Nova Scotia coming soon.",
-        "cardCtaText": "Find a campus"
+        "image": "/images/about/friends-hug.jpg",
+        "title": "Locations",
+        "text": "Find us in Charlottetown, Halifax or Vancouver.",
+        "ctaLabel": "Find a campus",
+        "href": "/locations"
       },
       {
-        "icon": "fa fa-star",
-        "link": "/about",
-        "cardBrow": "Who we are",
-        "cardTitle": "About Us",
-        "cardText": "Our mission to raise kingdom influencers and what we believe as a family.",
-        "cardCtaText": "Read our story"
+        "image": "/images/about/choir-friends.jpg",
+        "title": "About Us",
+        "text": "Our mission to raise kingdom influencers and what we believe as a family.",
+        "ctaLabel": "Read our story",
+        "href": "/about"
       },
       {
-        "icon": "fa fa-calendar",
-        "link": "/events",
-        "cardBrow": "What's happening",
-        "cardTitle": "Events",
-        "cardText": "Worship nights, first-timer lunches and gatherings for every season of life.",
-        "cardCtaText": "See the calendar"
+        "image": "/images/about/dinner-pair.jpg",
+        "title": "Events",
+        "text": "Worship nights, first-timer lunches and gatherings for every season of life.",
+        "ctaLabel": "See the calendar",
+        "href": "/events"
       },
       {
-        "icon": "fa fa-heart",
-        "link": "/give",
-        "cardBrow": "Partner with the mission",
-        "cardTitle": "Give",
-        "cardText": "Your generosity helps us reach more people across Canada — and beyond.",
-        "cardCtaText": "Ways to give"
+        "image": "/images/about/singing.jpg",
+        "title": "Give",
+        "text": "Your generosity helps us reach more people across Canada — and beyond.",
+        "ctaLabel": "Ways to give",
+        "href": "/give"
       }
     ]
   },
@@ -62,63 +56,47 @@
       "eyebrow": "New here?",
       "h1": "What to expect on your <em>first visit</em>",
       "leadParagraph": "We're growing across Canada. Choose a location for directions and service details."
-    }
+    },
+    "steps": [
+      {
+        "heading": "Arrive & be welcomed",
+        "paragraph": "A friendly host meets you at the door, helps with kids check-in, and points you to coffee before the service."
+      },
+      {
+        "heading": "Worship together",
+        "paragraph": "Around 70 minutes of heartfelt music and a practical, hope-filled message from God's Word."
+      },
+      {
+        "heading": "Connect & belong",
+        "paragraph": "Stay a while afterward. We'd love to meet you and help you find your people in a group or ministry."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What do I wear?",
+        "heading": "Come as you are",
+        "answer": "There's no dress code. You'll see everything from jeans to Sunday best — wear whatever's comfortable."
+      },
+      {
+        "question": "My kids",
+        "heading": "Kids are cared for",
+        "answer": "Safe, fun, age-appropriate environments run during service, with simple check-in at the door."
+      }
+    ]
   },
   "locations": {
     "pageHero": {
       "eyebrow": "One church, many shores",
       "h1": "Find a <em>campus</em> near you",
-      "leadParagraph": "We're growing across Canada. Choose a location for directions and service details."
+      "leadParagraph": "One church family in Charlottetown, Halifax and Vancouver. Start with the campus nearest you."
     },
-    "locations": [
-      {
-        "image": "",
-        "region": "Prince Edward Island",
-        "name": "Charlottetown Campus",
-        "address": {
-          "number": "220",
-          "street": "Richmond Street",
-          "city": "Charlottetown",
-          "province": "PE"
-        },
-        "meetingTimes": [
-          {
-            "day": "Sunday",
-            "time": "6:00 PM",
-            "meta": "Worship service",
-            "description": "Worship service"
-          }
-        ],
-        "cta": {
-          "label": "Get Directions",
-          "href": "https://maps.app.goo.gl/m7jhwxMn4hegjrpL8",
-          "primary": true
-        }
-      }
-    ],
     "onlineMessage": {
       "title": "Can't make it in person?",
-      "leadParagraph": "Wherever you are, you can still gather with us. Stream the Sunday service live or watch on demand.",
-      "link": {
-        "href": "https://www.youtube.com/@lighthousepei",
-        "target": "_blank"
-      },
-      "meetingTimes": [
-        {
-          "day": "Sunday",
-          "time": "6:00 PM",
-          "meta": "Worship Service"
-        },
-        {
-          "day": "Tuesday",
-          "time": "7:00 PM",
-          "meta": "Bible Study"
-        }
-      ]
+      "leadParagraph": "Wherever you are, you can still gather with us. Stream the Sunday service live or watch on demand."
     }
   },
   "about": {
-    "heroImg": "/images/welcome_img.jpg",
+    "motto": "Raising a spirit-filled generation and kingdom influencers across Canada.",
     "pageHero": {
       "eyebrow": "This is who we are",
       "h1": "A purpose-driven people, raising <em>kingdom influencers</em>",
@@ -167,6 +145,37 @@
           "href": ""
         }
       }
+    ],
+    "photo": "/images/about/pei-choir-07.jpg",
+    "nextSteps": [
+      {
+        "image": "/images/about/smiling.jpg",
+        "title": "Plan your visit",
+        "text": "Know what to expect before you walk through the doors.",
+        "ctaLabel": "What to expect",
+        "href": "/plan-a-visit"
+      },
+      {
+        "image": "/images/about/guitarist.jpg",
+        "title": "Watch a message",
+        "text": "Stream a service or catch up on recent teaching.",
+        "ctaLabel": "Watch now",
+        "href": "/watch"
+      },
+      {
+        "image": "/images/about/dinner-smile.jpg",
+        "title": "Find your campus",
+        "text": "Charlottetown, Halifax and Vancouver.",
+        "ctaLabel": "See locations",
+        "href": "/locations"
+      },
+      {
+        "image": "/images/about/notebook.jpg",
+        "title": "Study the Word",
+        "text": "Join a weekly Bible study at your campus.",
+        "ctaLabel": "See times",
+        "href": "/plan-a-visit#times"
+      }
     ]
   },
   "events": {
@@ -177,98 +186,173 @@
     },
     "items": [
       {
-        "mo": "Jun",
-        "dy": "29",
+        "date": "2026-06-29T12:00:00.000Z",
         "title": "Miracle Service",
         "description": "A service of power, miracles and blessings",
-        "meta": [
-          "6:00 PM",
-          "PE Campus"
-        ]
+        "time": "6:00 PM",
+        "location": "PE Campus",
+        "link": ""
       },
       {
-        "mo": "Jul",
-        "dy": "3",
+        "date": "2026-07-03T12:00:00.000Z",
         "title": "Breaking the Cycle of Trauma in Relationships",
-        "description": "Let us gather and gain an understanding of relational trauma, learn to heal from emotional wounds and build healthy and lasting relationships. Stay tune for the link",
-        "meta": [
-          "7:00 PM",
-          "Online Zoom"
-        ]
+        "description": "Let us gather and gain an understanding of relational trauma, learn to heal from emotional wounds and build healthy and lasting relationships. Stay tuned for the link",
+        "time": "7:00 PM",
+        "location": "Online Zoom",
+        "link": ""
       }
     ]
   },
-  "meetingTimes": {
-    "pei": {
-      "meetingTimes": [
+  "campuses": [
+    {
+      "slug": "charlottetown",
+      "name": "Charlottetown",
+      "province": "Prince Edward Island",
+      "address": "220 Richmond Street, Charlottetown, PE",
+      "mapUrl": "https://maps.app.goo.gl/m7jhwxMn4hegjrpL8",
+      "instagram": "https://www.instagram.com/lighthouse_pei/",
+      "image": "/images/about/pei-welcome-team-06.jpg",
+      "intro": "Join us in downtown Charlottetown for worship and Bible study.",
+      "services": [
         {
           "day": "Sunday",
           "time": "6:00 PM",
-          "meta": "Worship Service",
-          "description": "Worship Service"
+          "meta": "Worship Service"
         },
         {
           "day": "Tuesday",
           "time": "7:00 PM",
-          "meta": "Bible Study",
-          "description": "Bible Study"
+          "meta": "Bible Study"
+        }
+      ],
+      "nextSteps": [
+        {
+          "image": "/images/about/pei-worship-02.jpg",
+          "title": "Plan your first Sunday",
+          "text": "We'll save you a seat and walk you in.",
+          "ctaLabel": "What to expect",
+          "href": "/plan-a-visit"
+        },
+        {
+          "image": "/images/about/pei-worship-03.jpg",
+          "title": "Campus ministry",
+          "text": "Wednesdays at 6:00 PM, UPEI SDU Main Building, Dawson Lounge.",
+          "ctaLabel": "Follow along",
+          "href": "https://www.instagram.com/theavalanchelighthouse/"
+        },
+        {
+          "image": "/images/about/stage-keys.jpg",
+          "title": "Watch a message",
+          "text": "Catch up on recent teaching before you come.",
+          "ctaLabel": "Watch now",
+          "href": "/watch"
+        }
+      ]
+    },
+    {
+      "slug": "halifax",
+      "name": "Halifax",
+      "province": "Nova Scotia",
+      "address": "338 Amesbury Gate, Bedford, NS",
+      "instagram": "https://www.instagram.com/lighthouse_halifax/",
+      "image": "/images/about/halifax-smile-11.jpg",
+      "intro": "Worship, fellowship and transformation. Join us for Bible study in Bedford.",
+      "services": [
+        {
+          "day": "Wednesday",
+          "time": "6:30 PM",
+          "meta": "Bible Study"
+        }
+      ],
+      "nextSteps": [
+        {
+          "image": "/images/about/halifax-notes-13.jpg",
+          "title": "Join Bible study",
+          "text": "Wednesdays at 6:30 PM in Bedford.",
+          "ctaLabel": "Plan your visit",
+          "href": "/plan-a-visit"
+        },
+        {
+          "image": "/images/about/halifax-friends-10.jpg",
+          "title": "Meet the family",
+          "text": "See what's happening in Halifax this week.",
+          "ctaLabel": "Follow on Instagram",
+          "href": "https://www.instagram.com/lighthouse_halifax/"
+        }
+      ]
+    },
+    {
+      "slug": "vancouver",
+      "name": "Vancouver",
+      "province": "British Columbia",
+      "address": "700 Royal Avenue, New Westminster, BC",
+      "instagram": "https://www.instagram.com/mylighthousebc/",
+      "image": "/images/about/vancouver-pair-14.jpg",
+      "intro": "See what God can do through you. We gather in New Westminster, serving the Vancouver area.",
+      "services": [
+        {
+          "day": "Sunday",
+          "time": "11:00 AM",
+          "meta": "Worship Service"
+        },
+        {
+          "day": "Tuesday",
+          "time": "7:00 PM",
+          "meta": "Bible Study"
+        }
+      ],
+      "nextSteps": [
+        {
+          "image": "/images/about/vancouver-three-15.jpg",
+          "title": "Plan your first Sunday",
+          "text": "We'll save you a seat and walk you in.",
+          "ctaLabel": "What to expect",
+          "href": "/plan-a-visit"
+        },
+        {
+          "image": "/images/about/stage-guitar.jpg",
+          "title": "Watch a message",
+          "text": "Catch up on recent teaching before you come.",
+          "ctaLabel": "Watch now",
+          "href": "/watch"
         }
       ]
     }
+  ],
+  "social": [
+    {
+      "name": "instagram",
+      "link": "https://www.instagram.com/lighthouse_pei/",
+      "iconClass": "fa fab fa-instagram"
+    },
+    {
+      "name": "facebook",
+      "link": "https://www.facebook.com/lighthousePEI",
+      "iconClass": "fa fab fa-facebook"
+    },
+    {
+      "name": "youtube",
+      "link": "https://www.youtube.com/@lighthousepei",
+      "iconClass": "fa fab fa-youtube"
+    }
+  ],
+  "watch": {
+    "pageHero": {
+      "eyebrow": "Watch anytime, anywhere",
+      "h1": "Messages & <em>live stream</em>",
+      "leadParagraph": "Stream our services live, or catch up on recent messages whenever it works for you."
+    },
+    "channelId": "UCP_kbW4PofoBr-2gWkSZjbg"
   },
-  "pe": {
-    "meetingTimes": [
-      {
-        "day": "Sunday",
-        "time": "6:00 PM",
-        "meta": "Worship Service",
-        "description": "Worship Service"
-      },
-      {
-        "day": "Tuesday",
-        "time": "7:00 PM",
-        "meta": "Bible Study",
-        "description": "Bible Study"
-      }
-    ],
-    "social": [
-      {
-        "name": "instagram",
-        "link": "https://www.instagram.com/lighthouse_pei/",
-        "iconClass": "fa fab fa-instagram"
-      },
-      {
-        "name": "facebook",
-        "link": "https://www.facebook.com/lighthousePEI",
-        "iconClass": "fa fab fa-facebook"
-      },
-      {
-        "name": "youtube",
-        "link": "https://www.youtube.com/@lighthousepei",
-        "iconClass": "fa fab fa-youtube"
-      },
-      {
-        "name": "mail",
-        "link": "mailto:mylighthouseministries@gmail.com",
-        "iconClass": "fa fab fa-mailchimp"
-      }
-    ]
+  "give": {
+    "pageHero": {
+      "eyebrow": "Partner with the mission",
+      "h1": "Your generosity <em>raises a generation</em>",
+      "leadParagraph": "Every gift helps us reach more people in Charlottetown, Halifax, Vancouver and beyond."
+    },
+    "onlineUrl": "",
+    "email": "Givetolighthouse@gmail.com",
+    "inPerson": "Drop your gift in the offering at any of our gatherings. Every gift matters."
   },
-  "bc": {
-    "meetingTimes": [
-      {
-        "day": "Sunday",
-        "time": "10:00 AM",
-        "meta": "Worship Service",
-        "description": "Worship Service"
-      },
-      {
-        "day": "Tuesday",
-        "time": "7:00 PM",
-        "meta": "Bible Study",
-        "description": "Bible Study"
-      }
-    ],
-    "social": []
-  }
+  "contactEmail": "mylighthouseministries@gmail.com"
 }

@@ -21,7 +21,14 @@ const meetingTimeFields = [
   { type: "string" as const, name: "day", label: "Day" },
   { type: "string" as const, name: "time", label: "Time" },
   { type: "string" as const, name: "meta", label: "Service Type" },
-  { type: "string" as const, name: "description", label: "Description" },
+];
+
+const photoCardFields = [
+  { type: "image" as const, name: "image", label: "Photo" },
+  { type: "string" as const, name: "title", label: "Title" },
+  { type: "string" as const, name: "text", label: "Text" },
+  { type: "string" as const, name: "ctaLabel", label: "Button Label" },
+  { type: "string" as const, name: "href", label: "Link (page such as /watch, or a full web address)" },
 ];
 
 const socialLinkFields = [
@@ -104,25 +111,11 @@ export default defineConfig({
               },
               {
                 type: "object",
-                name: "infoCards",
-                label: "Info Cards",
+                name: "nextSteps",
+                label: "Next Step Cards",
                 list: true,
-                ui: {
-                  itemProps: (item) => ({ label: item?.cardTitle ?? "Card" }),
-                },
-                fields: [
-                  { type: "string", name: "icon", label: "Icon Class" },
-                  { type: "string", name: "link", label: "Link" },
-                  { type: "string", name: "cardBrow", label: "Eyebrow" },
-                  { type: "string", name: "cardTitle", label: "Title" },
-                  {
-                    type: "string",
-                    name: "cardText",
-                    label: "Text",
-                    ui: { component: "textarea" },
-                  },
-                  { type: "string", name: "cardCtaText", label: "CTA Text" },
-                ],
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Card" }) },
+                fields: photoCardFields,
               },
             ],
           },
@@ -138,6 +131,29 @@ export default defineConfig({
                 name: "pageHero",
                 label: "Page Hero",
                 fields: pageHeroFields,
+              },
+              {
+                type: "object",
+                name: "steps",
+                label: "Steps",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.heading ?? "Step" }) },
+                fields: [
+                  { type: "string", name: "heading", label: "Heading" },
+                  { type: "string", name: "paragraph", label: "Paragraph", ui: { component: "textarea" } },
+                ],
+              },
+              {
+                type: "object",
+                name: "faqs",
+                label: "Questions",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.question ?? "Question" }) },
+                fields: [
+                  { type: "string", name: "question", label: "Question" },
+                  { type: "string", name: "heading", label: "Short Answer" },
+                  { type: "string", name: "answer", label: "Answer", ui: { component: "textarea" } },
+                ],
               },
             ],
           },
@@ -156,88 +172,11 @@ export default defineConfig({
               },
               {
                 type: "object",
-                name: "locations",
-                label: "Locations",
-                list: true,
-                ui: {
-                  itemProps: (item) => ({ label: item?.name ?? "Location" }),
-                },
-                fields: [
-                  { type: "image", name: "image", label: "Image" },
-                  { type: "string", name: "region", label: "Region" },
-                  { type: "string", name: "name", label: "Campus Name" },
-                  {
-                    type: "object",
-                    name: "address",
-                    label: "Address",
-                    fields: [
-                      { type: "string", name: "number", label: "Street Number" },
-                      { type: "string", name: "street", label: "Street Name" },
-                      { type: "string", name: "city", label: "City" },
-                      { type: "string", name: "province", label: "Province Code" },
-                    ],
-                  },
-                  {
-                    type: "object",
-                    name: "meetingTimes",
-                    label: "Meeting Times",
-                    list: true,
-                    ui: {
-                      itemProps: (item) => ({
-                        label: item?.day ? `${item.day} · ${item.time}` : "Time",
-                      }),
-                    },
-                    fields: meetingTimeFields,
-                  },
-                  {
-                    type: "object",
-                    name: "cta",
-                    label: "Call to Action",
-                    fields: [
-                      { type: "string", name: "label", label: "Button Label" },
-                      { type: "string", name: "href", label: "URL" },
-                      { type: "boolean", name: "primary", label: "Primary Style" },
-                    ],
-                  },
-                ],
-              },
-              {
-                type: "object",
                 name: "onlineMessage",
                 label: "Online Section",
                 fields: [
                   { type: "string", name: "title", label: "Title" },
-                  {
-                    type: "string",
-                    name: "leadParagraph",
-                    label: "Lead Paragraph",
-                    ui: { component: "textarea" },
-                  },
-                  {
-                    type: "object",
-                    name: "link",
-                    label: "Watch Link",
-                    fields: [
-                      { type: "string", name: "href", label: "URL" },
-                      { type: "string", name: "target", label: "Target (e.g. _blank)" },
-                    ],
-                  },
-                  {
-                    type: "object",
-                    name: "meetingTimes",
-                    label: "Online Meeting Times",
-                    list: true,
-                    ui: {
-                      itemProps: (item) => ({
-                        label: item?.day ? `${item.day} · ${item.time}` : "Time",
-                      }),
-                    },
-                    fields: [
-                      { type: "string", name: "day", label: "Day" },
-                      { type: "string", name: "time", label: "Time" },
-                      { type: "string", name: "meta", label: "Service Type" },
-                    ],
-                  },
+                  { type: "string", name: "leadParagraph", label: "Lead Paragraph", ui: { component: "textarea" } },
                 ],
               },
             ],
@@ -249,7 +188,16 @@ export default defineConfig({
             name: "about",
             label: "About Page",
             fields: [
-              { type: "image", name: "heroImg", label: "Hero Image" },
+              { type: "image", name: "photo", label: "Our Heart Photo" },
+              {
+                type: "object",
+                name: "nextSteps",
+                label: "Next Step Cards",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Card" }) },
+                fields: photoCardFields,
+              },
+              { type: "string", name: "motto", label: "Closing Motto" },
               {
                 type: "object",
                 name: "pageHero",
@@ -333,113 +281,94 @@ export default defineConfig({
                   itemProps: (item) => ({ label: item?.title ?? "Event" }),
                 },
                 fields: [
-                  { type: "string", name: "mo", label: "Month (e.g. Jun)" },
-                  { type: "string", name: "dy", label: "Day Number (e.g. 14)" },
+                  { type: "datetime", name: "date", label: "Date" },
                   { type: "string", name: "title", label: "Event Title" },
-                  {
-                    type: "string",
-                    name: "description",
-                    label: "Description",
-                    ui: { component: "textarea" },
-                  },
-                  {
-                    type: "string",
-                    name: "meta",
-                    label: "Meta (time, location)",
-                    list: true,
-                  },
+                  { type: "string", name: "description", label: "Description", ui: { component: "textarea" } },
+                  { type: "string", name: "time", label: "Time" },
+                  { type: "string", name: "location", label: "Location" },
+                  { type: "string", name: "link", label: "Details Link (optional)" },
                 ],
               },
             ],
           },
 
-          // ── CAMPUS MEETING TIMES (used by Visit page) ──────────────
+          // ── CAMPUSES (top bar, footer, location pages, service times) ──
           {
             type: "object",
-            name: "meetingTimes",
-            label: "Campus Meeting Times",
+            name: "campuses",
+            label: "Campuses",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item?.name ?? "Campus" }) },
             fields: [
+              { type: "string", name: "slug", label: "Web address (e.g. halifax)" },
+              { type: "string", name: "name", label: "Campus Name" },
+              { type: "string", name: "province", label: "Province" },
+              { type: "string", name: "address", label: "Street Address" },
+              { type: "string", name: "mapUrl", label: "Map Link (optional)" },
+              { type: "string", name: "instagram", label: "Instagram Link" },
+              { type: "image", name: "image", label: "Main Photo" },
+              { type: "string", name: "intro", label: "Introduction", ui: { component: "textarea" } },
               {
                 type: "object",
-                name: "pei",
-                label: "PEI Campus",
-                fields: [
-                  {
-                    type: "object",
-                    name: "meetingTimes",
-                    label: "Meeting Times",
-                    list: true,
-                    ui: {
-                      itemProps: (item) => ({
-                        label: item?.day ? `${item.day} · ${item.time}` : "Time",
-                      }),
-                    },
-                    fields: meetingTimeFields,
-                  },
-                ],
-              },
-            ],
-          },
-
-          // ── PEI CAMPUS (footer social + meeting times) ─────────────
-          {
-            type: "object",
-            name: "pe",
-            label: "PEI Campus",
-            fields: [
-              {
-                type: "object",
-                name: "meetingTimes",
-                label: "Meeting Times",
+                name: "services",
+                label: "Service Times",
                 list: true,
-                ui: {
-                  itemProps: (item) => ({
-                    label: item?.day ? `${item.day} · ${item.time}` : "Time",
-                  }),
-                },
+                ui: { itemProps: (item) => ({ label: item?.day ? `${item.day} · ${item.time}` : "Time" }) },
                 fields: meetingTimeFields,
               },
               {
                 type: "object",
-                name: "social",
-                label: "Social Links",
+                name: "nextSteps",
+                label: "Next Step Cards",
                 list: true,
-                ui: {
-                  itemProps: (item) => ({ label: item?.name ?? "Link" }),
-                },
-                fields: socialLinkFields,
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Card" }) },
+                fields: photoCardFields,
               },
             ],
           },
 
-          // ── BC CAMPUS (footer social + meeting times) ──────────────
           {
             type: "object",
-            name: "bc",
-            label: "BC Campus",
+            name: "social",
+            label: "Footer Social Links",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item?.name ?? "Link" }) },
+            fields: socialLinkFields,
+          },
+
+          { type: "string", name: "contactEmail", label: "Contact Email (footer)" },
+
+          // ── WATCH PAGE ─────────────────────────────────────────────
+          {
+            type: "object",
+            name: "watch",
+            label: "Watch Page",
             fields: [
               {
                 type: "object",
-                name: "meetingTimes",
-                label: "Meeting Times",
-                list: true,
-                ui: {
-                  itemProps: (item) => ({
-                    label: item?.day ? `${item.day} · ${item.time}` : "Time",
-                  }),
-                },
-                fields: meetingTimeFields,
+                name: "pageHero",
+                label: "Page Hero",
+                fields: pageHeroFields,
               },
+              { type: "string", name: "channelId", label: "YouTube Channel ID (starts with UC)" },
+            ],
+          },
+
+          // ── GIVE PAGE ──────────────────────────────────────────────
+          {
+            type: "object",
+            name: "give",
+            label: "Give Page",
+            fields: [
               {
                 type: "object",
-                name: "social",
-                label: "Social Links",
-                list: true,
-                ui: {
-                  itemProps: (item) => ({ label: item?.name ?? "Link" }),
-                },
-                fields: socialLinkFields,
+                name: "pageHero",
+                label: "Page Hero",
+                fields: pageHeroFields,
               },
+              { type: "string", name: "onlineUrl", label: "Online Giving Link (button shows when set)" },
+              { type: "string", name: "email", label: "Giving Email" },
+              { type: "string", name: "inPerson", label: "In Person Text", ui: { component: "textarea" } },
             ],
           },
         ],

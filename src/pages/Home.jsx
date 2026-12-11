@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../context/SiteDataProvider'
-import { useCampus } from '../context/CampusProvider'
+import { useSelectedCampus } from '../campuses'
+import PhotoCards from '../components/PhotoCards'
+import Reveal from '../components/Reveal'
 
 export default function Home() {
   const Data = useSiteData()
   const data = Data.home;
-  const { campus } = useCampus()
-  const serviceTimes = Data[campus]?.meetingTimes ?? []
+  const serviceTimes = useSelectedCampus()?.services ?? []
   // const {} = useTina({
   //   query: 'home',
   //   variables
@@ -38,7 +39,6 @@ export default function Home() {
                 backgroundSize: "cover",
                 backgroundPosition: "center"
               }}>
-                  <span className="cap">photo · congregation in worship</span>
             </div>
             <div className="float">
               <span className="ico">🕯️</span>
@@ -59,26 +59,14 @@ export default function Home() {
             </div>
           </div>
 
-          {data?.infoCards.length &&
-            <div className="hub">
-              {data.infoCards.map(card => (
-                <Link className="hub-card" to={card.link}>
-                  <span className="hc-ico"><i className={card.icon}></i></span>
-                  <span className="hc-k">{card.cardBrow}</span>
-                  <h3>{card.cardTitle}</h3>
-                  <p>{card.cardText}</p>
-                  <span className="hc-go">{card.cardCtaText} <span className="arrow">→</span></span>
-                </Link>
-              ))}
-            </div>
-          }
+          <PhotoCards cards={data.nextSteps ?? []} />
         </div>
       </section>
 
       {/* SERVICE TIMES STRIP */}
       <section className="section locations">
         <div className="wrap">
-          <div className="times-strip">
+          <Reveal className="times-strip">
             <div>
               <span className="eyebrow" style={{ color: '#8fa9e6' }}>Gather with us</span>
               <h2 className="title" style={{ marginTop: '12px' }}>Service times</h2>
@@ -94,22 +82,21 @@ export default function Home() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* GIVE */}
       <section className="section give">
         <div className="wrap">
-          <div className="give-inner">
+          <Reveal className="give-inner">
             <span className="eyebrow" style={{ color: 'rgba(255,255,255,.85)', justifyContent: 'center' }}>Partner with the mission</span>
             <h2>Your generosity raises a generation.</h2>
-            <p className="lead">Every gift helps us reach more people across PEI, BC, and soon Nova Scotia — and beyond. Give securely, from anywhere.</p>
+            <p className="lead">Every gift helps us reach more people in Charlottetown, Halifax, Vancouver and beyond. Give securely, from anywhere.</p>
             <div className="btn-row">
-              <Link className="btn btn-light" to="/give">Give Online <span className="arrow">→</span></Link>
-              <Link className="btn btn-ghost" to="/give" style={{ '--fg': '#fff', '--bd': 'rgba(255,255,255,.5)' }}>Ways to Give</Link>
+              <Link className="btn btn-light" to="/give">Ways to Give <span className="arrow">→</span></Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </main>
