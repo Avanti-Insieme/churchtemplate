@@ -7,6 +7,7 @@ export default function Visit() {
   const siteData = useSiteData()
   const [meetingTimes, setMeetingTimes] = useState<MeetingTime[] | undefined>(undefined)
   const data = siteData.visit;
+  const sundayTime = meetingTimes?.find(meet => meet.day === 'Sunday')?.time
 
   useEffect(() => {
     const times = siteData.meetingTimes?.pei?.meetingTimes as MeetingTime[] | undefined;
@@ -96,7 +97,7 @@ export default function Visit() {
             <div className="loc-card"><div className="body">
               <span className="region">When to arrive</span>
               <h3>A few minutes early</h3>
-              <p className="addr">Arriving 10–15 minutes before 10:00 AM gives you time for coffee and to get the kids settled.</p>
+              <p className="addr">Arriving 10–15 minutes before {sundayTime ?? 'the service'} gives you time for coffee and to get the kids settled.</p>
             </div></div>
           </div>
         </div>

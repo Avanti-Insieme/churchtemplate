@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../context/SiteDataProvider'
+import { useCampus } from '../context/CampusProvider'
 
 export default function Home() {
   const Data = useSiteData()
   const data = Data.home;
+  const { campus } = useCampus()
+  const serviceTimes = Data[campus]?.meetingTimes ?? []
   // const {} = useTina({
   //   query: 'home',
   //   variables
@@ -83,9 +86,13 @@ export default function Home() {
               <Link className="btn btn-light" to="/watch" style={{ marginTop: '18px' }}>Watch Online <span className="arrow">→</span></Link>
             </div>
             <div className="ts-times">
-              <div className="time-row"><span className="day">Sunday</span><span className="meta">Worship Service</span><span className="tm">10:00 AM</span></div>
-              <div className="time-row"><span className="day">Wednesday</span><span className="meta">Midweek Bible Study</span><span className="tm">7:00 PM</span></div>
-              <div className="time-row"><span className="day">Friday</span><span className="meta">Prayer &amp; Encounter</span><span className="tm">7:30 PM</span></div>
+              {serviceTimes.map(time => (
+                <div key={`${time.day}_${time.time}`} className="time-row">
+                  <span className="day">{time.day}</span>
+                  <span className="meta">{time.meta}</span>
+                  <span className="tm">{time.time}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
