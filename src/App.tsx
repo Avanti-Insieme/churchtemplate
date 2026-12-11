@@ -7,6 +7,8 @@ import Locations from './pages/Locations.js'
 import About from './pages/About.js'
 import Events from './pages/Events'
 import Give from './pages/Give.jsx'
+import CampusPage from './pages/CampusPage'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/events" element={<Events />} />
         <Route path="/give" element={<Give />} />
+        <Route path="/locations/:slug" element={<CampusPage />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )

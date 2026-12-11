@@ -1,29 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../context/SiteDataProvider'
-import { Address, Cta, MeetingTime, PageHero } from '../types';
-
-interface Location {
-  image?: string;
-  region: string;
-  name: string;
-  address: Address;
-  meetingTimes: MeetingTime[];
-  cta: Cta;
-  onlineMessage?: OnlineMessage;
-}
-
-interface OnlineMessage {
-  title: string;
-  leadParagraph: string;
-  meetingTimes: MeetingTime[];
-  link: { target: string|null, href: string };
-}
+import { useCampuses } from '../campuses';
+import PhotoCards from '../components/PhotoCards';
 
 export default function Locations() {
-  const siteData = useSiteData()
-  const hero = siteData.locations.pageHero as PageHero;
-  const data = siteData.locations.locations as Location[];
-  const onlineMsg = siteData.locations?.onlineMessage as OnlineMessage | undefined;
+  const { pageHero: hero, onlineMessage: online } = useSiteData().locations
+  const campuses = useCampuses()
 
   return (
     <main data-screen-label="Locations">
@@ -38,51 +20,24 @@ export default function Locations() {
 
       <section className="section locations">
         <div className="wrap">
-          <div className="loc-grid">
-            {data.map(location => (
-              <>
-              <div className="loc-card">
-                <div className="ph map">
-                  <span className="cap">map · Prince Edward Island</span>
-                </div>
-                <div className="body">
-                  <span className="region">{location.region}</span>
-                  <h3>Charlottetown Campus</h3>
-                  <p className="addr">
-                    {location.address.number} {location.address.street}, {location.address.city}, {location.address.province}
-                  </p>
-                  {location.meetingTimes.map(time => (
-                    <p className="svc">🕙 {time.day} · <b>{time.time}</b></p>
-                  ))}
-                  <div className="foot">
-                    <a className="btn btn-ghost btn-sm" href={location.cta.href} target="_blank">
-                      {location.cta.label} <span className="arrow">→</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </>
-            ))}
-          </div>
+          <PhotoCards cards={campuses.map(campus => ({
+            image: campus.image ?? '',
+            title: campus.name,
+            text: [campus.address, ...(campus.services ?? []).map(s => `${s.day}s ${s.time}`)].join(' · '),
+            ctaLabel: 'Visit campus page',
+            href: `/locations/${campus.slug}`,
+          }))} />
 
-          {onlineMsg ?
+          {online &&
             <div className="visit-aside" style={{ marginTop: '42px' }}>
               <div>
-                <h2 className="title">{onlineMsg.title}</h2>
-                <p className="lead">{onlineMsg.leadParagraph}</p>
-                <Link className="btn btn-light" target={onlineMsg.link.target} to={onlineMsg.link.href} style={{ marginTop: '6px' }}>Watch Online <span className="arrow">→</span></Link>
+                <h2 className="title">{online.title}</h2>
+                <p className="lead">{online.leadParagraph}</p>
               </div>
-              <div className="times">
-                {onlineMsg.meetingTimes.map(time => (
-                  <div className="time-row">
-                    <span className="day">{time.day}</span>
-                    <span className="meta">{time.meta}</span>
-                    <span className="tm">{time.time}</span>
-                  </div>
-                ))}
+              <div>
+                <Link className="btn btn-light" to="/watch">Watch Online <span className="arrow">→</span></Link>
               </div>
             </div>
-            : null
           }
         </div>
       </section>
