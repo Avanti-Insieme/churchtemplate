@@ -197,6 +197,27 @@ export default defineConfig({
                 ui: { itemProps: (item) => ({ label: item?.title ?? "Card" }) },
                 fields: photoCardFields,
               },
+              {
+                type: "object",
+                name: "mission",
+                label: "Mission & Vision",
+                fields: [
+                  { type: "string", name: "eyebrow", label: "Eyebrow" },
+                  { type: "string", name: "title", label: "Title" },
+                  {
+                    type: "object",
+                    name: "lines",
+                    label: "Mission Lines (first letters spell the acronym)",
+                    list: true,
+                    ui: { itemProps: (item) => ({ label: item?.keyword ?? "Line" }) },
+                    fields: [
+                      { type: "string", name: "keyword", label: "Key Word (e.g. Win)" },
+                      { type: "string", name: "rest", label: "Rest of the Line" },
+                    ],
+                  },
+                  { type: "string", name: "vision", label: "Vision Statement (shows when set)", ui: { component: "textarea" } },
+                ],
+              },
               { type: "string", name: "motto", label: "Closing Motto" },
               {
                 type: "object",

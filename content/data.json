@@ -176,7 +176,26 @@
         "ctaLabel": "See times",
         "href": "/plan-a-visit#times"
       }
-    ]
+    ],
+    "mission": {
+      "eyebrow": "Our mission",
+      "title": "Why we are here",
+      "lines": [
+        {
+          "keyword": "Win",
+          "rest": "souls"
+        },
+        {
+          "keyword": "Inspire",
+          "rest": "people to follow Jesus"
+        },
+        {
+          "keyword": "Nurture",
+          "rest": "them in righteousness"
+        }
+      ],
+      "vision": ""
+    }
   },
   "events": {
     "pageHero": {

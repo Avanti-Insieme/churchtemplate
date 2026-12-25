@@ -3,6 +3,7 @@ import { useSiteData } from '../context/SiteDataProvider'
 import { Section } from '../types';
 import PhotoCards, { PhotoCard } from '../components/PhotoCards';
 import Reveal from '../components/Reveal';
+import MissionWin, { Mission } from '../components/MissionWin';
 
 export default function About() {
   const data = useSiteData().about;
@@ -26,6 +27,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      {data.mission && <MissionWin mission={data.mission as Mission} />}
 
       {heart &&
         <section className="section who-heart">
