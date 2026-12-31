@@ -1,26 +1,36 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataProvider'
+import { useCampus } from '../context/CampusProvider'
 import { useCampuses } from '../campuses'
+import { ALL, EventEntry, addDays, formatDay, forCampus, occurrences, today, weekday } from '../calendar'
+import EventList from '../components/EventList'
 
-interface ChurchEvent {
-  date: string;
-  title: string;
-  description?: string;
-  time?: string;
-  location?: string;
-  link?: string;
+const firstOfMonth = (d: string) => `${d.slice(0, 7)}-01`
+const addMonths = (first: string, n: number) => {
+  const date = new Date(`${first}T00:00:00Z`)
+  date.setUTCMonth(date.getUTCMonth() + n)
+  return date.toISOString().slice(0, 10)
 }
-
-// Event dates are calendar days, so read them in UTC to avoid shifting a day west of Greenwich.
-const month = (d: Date) => d.toLocaleString('en-CA', { month: 'short', timeZone: 'UTC' })
 
 export default function Events() {
   const data = useSiteData().events;
   const campuses = useCampuses()
-  const today = new Date().toLocaleDateString('en-CA')
-  const upcoming = ((data.items ?? []) as ChurchEvent[])
-    .filter(e => e.date && e.date.slice(0, 10) >= today)
-    .sort((a, b) => a.date.localeCompare(b.date))
+  const { campus } = useCampus()
+  const [filter, setFilter] = useState(campus || ALL)
+  useEffect(() => { if (campus) setFilter(campus) }, [campus])
+
+  const now = today()
+  const [month, setMonth] = useState(firstOfMonth(now))
+  const [selected, setSelected] = useState('')
+
+  const events = (data.items ?? []) as EventEntry[]
+  const between = (from: string, to: string) => forCampus(occurrences(events, campuses, from, to), filter)
+  const week = selected ? between(selected, selected) : between(now, addDays(now, 6))
+  const lastOfMonth = addDays(addMonths(month, 1), -1)
+  const inMonth = between(month, lastOfMonth)
+  const days = Array.from({ length: Number(lastOfMonth.slice(8)) }, (_, i) => addDays(month, i))
+  const later = between(addDays(now, 7), addDays(now, 90)).filter(o => !o.weekly && o.start > addDays(now, 6))
 
   return (
     <main data-screen-label="Events">
@@ -34,37 +44,56 @@ export default function Events() {
       </section>
 
       <section className="section events">
-        <div className="wrap">
-          {upcoming.length === 0 &&
-            <p className="lead">No special events are listed right now. Our weekly gatherings are below.</p>
-          }
-          <div className="event-list">
-            {upcoming.map(e => {
-              const d = new Date(e.date)
+        <div className="wrap cal">
+          <div className="cal-filters" role="group" aria-label="Show events for">
+            {[{ slug: ALL, name: 'All campuses' }, ...campuses].map(c => (
+              <button key={c.slug} type="button" aria-pressed={filter === c.slug} onClick={() => setFilter(c.slug)}>{c.name}</button>
+            ))}
+          </div>
+
+          <div className="cal-head">
+            <h2 className="title">{selected ? formatDay(selected, { weekday: 'long', month: 'long', day: 'numeric' }) : 'This week'}</h2>
+            {selected && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSelected('')}>Back to this week</button>}
+          </div>
+          <div aria-live="polite">
+            {week.length
+              ? <EventList items={week} campuses={campuses} />
+              : <p className="lead">Nothing is scheduled {selected ? 'on this day' : 'this week'}.</p>}
+          </div>
+
+          <div className="cal-head">
+            <h2 className="title">{formatDay(month, { month: 'long', year: 'numeric' })}</h2>
+            <div className="cal-nav">
+              <button type="button" aria-label="Previous month" disabled={month <= firstOfMonth(now)} onClick={() => setMonth(addMonths(month, -1))}>←</button>
+              <button type="button" aria-label="Next month" onClick={() => setMonth(addMonths(month, 1))}>→</button>
+            </div>
+          </div>
+          <div className="cal-grid">
+            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => <span key={d} className="cal-dow">{d}</span>)}
+            {Array.from({ length: weekday(month) }, (_, i) => <span key={i} />)}
+            {days.map(d => {
+              const on = inMonth.filter(o => o.start <= d && o.end >= d)
               return (
-                <div className="event" key={e.date + e.title}>
-                  <div className="date"><div className="mo">{month(d)}</div><div className="dy">{d.getUTCDate()}</div></div>
-                  <div className="ev-body">
-                    <h3>{e.title}</h3>
-                    <div className="ev-meta">{[e.time, e.location].filter(Boolean).join(' · ')}</div>
-                    {e.description && <p className="ev-desc">{e.description}</p>}
-                  </div>
-                  {e.link && <a className="btn btn-ghost btn-sm ev-cta" href={e.link} target="_blank" rel="noreferrer">Details</a>}
-                </div>
+                <button key={d} type="button" disabled={!on.length} aria-pressed={selected === d}
+                  className={`cal-day ${d === now ? 'today' : ''} ${d < now ? 'past' : ''}`}
+                  aria-label={`${formatDay(d, { month: 'long', day: 'numeric' })}: ${on.length ? on.map(o => o.title).join(', ') : 'nothing scheduled'}`}
+                  onClick={() => { setSelected(d); document.querySelector('.cal')?.scrollIntoView({ behavior: 'smooth' }) }}>
+                  <span>{Number(d.slice(8))}</span>
+                  <span className="cal-dots">
+                    {on.slice(0, 3).map(o => <i key={o.key} className={o.weekly ? '' : 'special'} />)}
+                  </span>
+                </button>
               )
             })}
           </div>
+          <p className="cal-legend"><i /> Weekly gathering <i className="special" /> Event</p>
 
-          <h2 className="title weekly-title">Every week</h2>
-          <div className="loc-grid">
-            {campuses.map(c => (
-              <div key={c.slug} className="loc-card"><div className="body">
-                <span className="region">{c.name}</span>
-                {(c.services ?? []).map(s => <p key={s.day + s.time} className="svc">{s.day} · <b>{s.time}</b> {s.meta}</p>)}
-                <div className="foot"><Link className="btn btn-ghost btn-sm" to={`/locations/${c.slug}`}>Campus page</Link></div>
-              </div></div>
-            ))}
-          </div>
+          {later.length > 0 &&
+            <>
+              <div className="cal-head"><h2 className="title">Coming up</h2></div>
+              <EventList items={later.slice(0, 8)} campuses={campuses} />
+            </>
+          }
         </div>
       </section>
     </main>

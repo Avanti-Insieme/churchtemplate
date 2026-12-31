@@ -210,7 +210,9 @@
         "description": "A service of power, miracles and blessings",
         "time": "6:00 PM",
         "location": "PE Campus",
-        "link": ""
+        "link": "",
+        "campus": "charlottetown",
+        "repeat": "none"
       },
       {
         "date": "2026-07-03T12:00:00.000Z",
@@ -218,7 +220,9 @@
         "description": "Let us gather and gain an understanding of relational trauma, learn to heal from emotional wounds and build healthy and lasting relationships. Stay tuned for the link",
         "time": "7:00 PM",
         "location": "Online Zoom",
-        "link": ""
+        "link": "",
+        "campus": "all",
+        "repeat": "none"
       }
     ]
   },

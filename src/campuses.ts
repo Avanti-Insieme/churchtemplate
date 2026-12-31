@@ -1,5 +1,6 @@
 import { useSiteData } from './context/SiteDataProvider'
 import { useCampus } from './context/CampusProvider'
+import type { DateEntry } from './calendar'
 import type { PhotoCard } from './components/PhotoCards'
 
 export interface Service { day: string; time: string; meta?: string }
@@ -14,6 +15,7 @@ export interface Campus {
   image?: string;
   intro?: string;
   services?: Service[];
+  cancelledDates?: DateEntry[];
   nextSteps?: PhotoCard[];
 }
 

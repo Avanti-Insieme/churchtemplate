@@ -7,29 +7,37 @@ type SiteData = typeof staticData
 
 const SiteDataContext = createContext<SiteData>(staticData)
 
+type TinaResult = {
+  query: string
+  variables: Record<string, string>
+  data: Record<string, unknown>
+}
+
+/** Follows the editor's unsaved changes. Mounted only once there is a real query, which the editor requires. */
+function LiveEdits({ result, onData }: { result: TinaResult; onData: (data: SiteData) => void }) {
+  const { data } = useTina(result)
+  useEffect(() => {
+    const siteData = (data as any)?.siteData
+    if (siteData) onData(siteData)
+  }, [data, onData])
+  return null
+}
+
 export function SiteDataProvider({ children }: { children: ReactNode }) {
-  const [tinaProps, setTinaProps] = useState<{
-    query: string
-    variables: Record<string, string>
-    data: Record<string, unknown>
-  }>({
-    query: '',
-    variables: { relativePath: 'data.json' },
-    data: { siteData: staticData },
-  })
+  const [result, setResult] = useState<TinaResult>()
+  const [siteData, setSiteData] = useState<SiteData>(staticData)
 
   useEffect(() => {
     // client.queries.siteData is available after `npm run dev` regenerates the client
     ;(client.queries as any)
       .siteData({ relativePath: 'data.json' })
-      .then((result: typeof tinaProps) => setTinaProps(result))
+      .then(setResult)
       .catch(() => {})
   }, [])
 
-  const { data } = useTina(tinaProps)
-
   return (
-    <SiteDataContext.Provider value={((data as any).siteData ?? staticData) as SiteData}>
+    <SiteDataContext.Provider value={siteData}>
+      {result && <LiveEdits result={result} onData={setSiteData} />}
       {children}
     </SiteDataContext.Provider>
   )

@@ -3,6 +3,7 @@ import { useSiteData } from '../context/SiteDataProvider'
 import { useSelectedCampus } from '../campuses'
 import PhotoCards from '../components/PhotoCards'
 import Reveal from '../components/Reveal'
+import HomeWeek from '../components/HomeWeek'
 
 export default function Home() {
   const Data = useSiteData()
@@ -47,6 +48,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HomeWeek />
 
       {/* EXPLORE HUB */}
       <section className="section visit">
